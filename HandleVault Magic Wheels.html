@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HandleVault · Magic Wheels</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Nunito for warm, cozy legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       HANDLEVAULT DESIGN TOKENS & 7 SIGNATURE PASTEL THEMES
+       ===================================================================== */
+    :root {
+      --bg-page: #FDF8F0;
+      --bg-card: #FFFDF9;
+      --bg-wheel-outer: #F7EFE2;
+      --bg-wheel-inner: #FFFDF9;
+      --bg-pill: #F3E9D8;
+      --accent-primary: #D97706;
+      --accent-soft: #FEF3C7;
+      --accent-border: #E8D8C0;
+      --text-main: #3B3024;
+      --text-muted: #7C6D5B;
+      --pointer-color: #D97706;
+      --shadow-soft: 0 10px 28px -6px rgba(59, 48, 36, 0.08);
+      --shadow-wheel: 0 16px 36px -8px rgba(59, 48, 36, 0.14), inset 0 2px 6px rgba(255, 255, 255, 0.9);
+    }
+
+    /* 1. Warm Cream (Default) */
+    [data-theme="cream"] {
+      --bg-page: #FDF8F0;
+      --bg-card: #FFFDF9;
+      --bg-wheel-outer: #F6EDE0;
+      --bg-wheel-inner: #FFFDF9;
+      --bg-pill: #EFE3D0;
+      --accent-primary: #C27828;
+      --accent-soft: #FDEFD8;
+      --accent-border: #E6D5BE;
+      --text-main: #3B3024;
+      --text-muted: #7B6B58;
+      --pointer-color: #D97706;
+    }
+
+    /* 2. Crisp White */
+    [data-theme="white"] {
+      --bg-page: #FFFFFF;
+      --bg-card: #F8FAFC;
+      --bg-wheel-outer: #F1F5F9;
+      --bg-wheel-inner: #FFFFFF;
+      --bg-pill: #E2E8F0;
+      --accent-primary: #334155;
+      --accent-soft: #E2E8F0;
+      --accent-border: #CBD5E1;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --pointer-color: #0F172A;
+    }
+
+    /* 3. Yellow Pad */
+    [data-theme="yellow"] {
+      --bg-page: #FEF9C3;
+      --bg-card: #FEFCE8;
+      --bg-wheel-outer: #FDE68A;
+      --bg-wheel-inner: #FEFCE8;
+      --bg-pill: #FDE047;
+      --accent-primary: #A16207;
+      --accent-soft: #FEF08A;
+      --accent-border: #EAB308;
+      --text-main: #422006;
+      --text-muted: #854D0E;
+      --pointer-color: #B45309;
+    }
+
+    /* 4. Matcha Green */
+    [data-theme="matcha"] {
+      --bg-page: #ECFDF5;
+      --bg-card: #F7FEFA;
+      --bg-wheel-outer: #D1FAE5;
+      --bg-wheel-inner: #FFFFFF;
+      --bg-pill: #A7F3D0;
+      --accent-primary: #047857;
+      --accent-soft: #D1FAE5;
+      --accent-border: #A7F3D0;
+      --text-main: #064E3B;
+      --text-muted: #3B7A67;
+      --pointer-color: #059669;
+    }
+
+    /* 5. Rose Tint */
+    [data-theme="rose"] {
+      --bg-page: #FFF1F2;
+      --bg-card: #FFF9FA;
+      --bg-wheel-outer: #FFE4E6;
+      --bg-wheel-inner: #FFFFFF;
+      --bg-pill: #FECDD3;
+      --accent-primary: #BE123C;
+      --accent-soft: #FFE4E6;
+      --accent-border: #FECDD3;
+      --text-main: #4C0519;
+      --text-muted: #88394E;
+      --pointer-color: #E11D48;
+    }
+
+    /* 6. Sky Blue */
+    [data-theme="sky"] {
+      --bg-page: #F0F9FF;
+      --bg-card: #F8FCFF;
+      --bg-wheel-outer: #E0F2FE;
+      --bg-wheel-inner: #FFFFFF;
+      --bg-pill: #BAE6FD;
+      --accent-primary: #0369A1;
+      --accent-soft: #E0F2FE;
+      --accent-border: #BAE6FD;
+      --text-main: #0C4A6E;
+      --text-muted: #467896;
+      --pointer-color: #0284C7;
+    }
+
+    /* 7. Soft Lavender */
+    [data-theme="lavender"] {
+      --bg-page: #F5F3FF;
+      --bg-card: #FAF9FF;
+      --bg-wheel-outer: #EDE9FE;
+      --bg-wheel-inner: #FFFFFF;
+      --bg-pill: #DDD6FE;
+      --accent-primary: #6D28D9;
+      --accent-soft: #EDE9FE;
+      --accent-border: #DDD6FE;
+      --text-main: #2E1065;
+      --text-muted: #6B5794;
+      --pointer-color: #7C3AED;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* Hide scrollbars cleanly for horizontal pill strip on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Tactile Paper Card Styling */
+    .cozy-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--accent-border);
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+    }
+
+    /* Interactive Wheel Container */
+    .wheel-stage {
+      position: relative;
+      width: min(82vw, 310px);
+      height: min(82vw, 310px);
+      margin: 0 auto;
+      user-select: none;
+      touch-action: none; /* Prevents scroll while spinning the wheel */
+    }
+
+    /* Outer Paper Disc */
+    .wheel-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, var(--bg-wheel-inner), var(--bg-wheel-outer));
+      border: 3px dashed var(--accent-border);
+      box-shadow: var(--shadow-wheel);
+      position: relative;
+      cursor: grab;
+      will-change: transform;
+    }
+
+    .wheel-disc:active {
+      cursor: grabbing;
+    }
+
+    /* Smooth spring transition when not actively dragging */
+    .wheel-disc.smooth-spin {
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Top Brass/Pastel Pointer Pin */
+    .wheel-pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.14));
+      pointer-events: none;
+      transition: transform 0.12s ease;
+    }
+
+    .wheel-pointer.tick-bounce {
+      transform: translateX(-50%) scale(1.18) rotate(-4deg);
+    }
+
+    /* Cute Center Hub Button */
+    .wheel-hub {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 92px;
+      height: 92px;
+      border-radius: 9999px;
+      background-color: var(--bg-card);
+      border: 3px solid var(--accent-border);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .wheel-hub:hover {
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+
+    .wheel-hub:active {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+
+    /* Gentle floating animation for decorative sparkles */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(6deg); }
+    }
+    .float-sparkle {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    /* Milestone card entrance pop */
+    @keyframes cardPop {
+      0% { opacity: 0.7; transform: translateY(4px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .milestone-refresh {
+      animation: cardPop 0.25s ease-out;
+    }
+
+    /* Native date/time input styling */
+    input[type="date"],
+    input[type="time"] {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 0.45rem 0.75rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.35s ease;
+    }
+    input[type="date"]:focus,
+    input[type="time"]:focus {
+      border-color: var(--accent-primary);
+    }
+  </style>
+</head>
+<body data-theme="cream" class="flex flex-col items-center justify-between px-4 py-5 sm:py-7">
+
+  <!-- Main Centered App Shell -->
+  <div class="w-full max-w-md mx-auto flex flex-col gap-4">
+
+    <!-- =====================================================================
+         TOP HEADER: BRANDING + SOUND TOGGLE + 7 PASTEL THEME DOTS
+         ===================================================================== -->
+    <header class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl flex items-center justify-center text-lg shadow-sm" style="background-color: var(--accent-soft); border: 1.5px solid var(--accent-border);">
+            🎡
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-display font-extrabold text-lg leading-tight tracking-tight">Magic Wheels</h1>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-primary);">
+                HandleVault
+              </span>
+            </div>
+            <p class="text-xs" style="color: var(--text-muted);">One-turn cozy pacing dials</p>
+          </div>
+        </div>
+
+        <!-- Sound Click Toggle -->
+        <button id="soundToggleBtn" type="button" aria-label="Toggle tactile click sound"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition active:scale-95"
+          style="background-color: var(--bg-card); border: 1.5px solid var(--accent-border); color: var(--text-main);">
+          <span id="soundIcon">🔈</span>
+          <span id="soundLabel">Soft Tick</span>
+        </button>
+      </div>
+
+      <!-- 7 Signature Pastel Theme Switcher -->
+      <div class="flex items-center justify-between px-3 py-2 rounded-2xl cozy-card">
+        <span class="text-xs font-semibold" style="color: var(--text-muted);">Paper Tint</span>
+        <div id="themeDots" class="flex items-center gap-2" role="group" aria-label="Choose pastel paper theme">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         5 MODE PILL TABS
+         ===================================================================== -->
+    <nav aria-label="Magic Wheel Modes" class="w-full overflow-x-auto no-scrollbar py-0.5">
+      <div id="modeTabs" class="flex items-center gap-2 min-w-max">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </nav>
+
+    <!-- =====================================================================
+         INTERACTIVE PAPER WHEEL STAGE
+         ===================================================================== -->
+    <main class="cozy-card rounded-3xl p-4 sm:p-5 flex flex-col items-center gap-4 relative overflow-hidden">
+
+      <!-- Mode Header & Sub-option Pill Switcher (e.g., Cool/Warm, Crop, 15/30 Day) -->
+      <div class="w-full flex flex-wrap items-center justify-between gap-2 z-10">
+        <div>
+          <h2 id="modeTitle" class="font-display font-extrabold text-base sm:text-lg flex items-center gap-1.5">
+            <span>📚</span> <span>Exam & Review</span>
+          </h2>
+          <p id="modeSubtitle" class="text-xs" style="color: var(--text-muted);">Turn the dial to your target exam date</p>
+        </div>
+        <div id="subOptionContainer" class="flex items-center gap-1 rounded-full p-1" style="background-color: var(--bg-page); border: 1px solid var(--accent-border);">
+          <!-- Optional mode-specific preset buttons -->
+        </div>
+      </div>
+
+      <!-- Tactile Interactive Wheel -->
+      <div class="wheel-stage my-1" id="wheelStage">
+        <!-- Floating cute sparkles around wheel -->
+        <span id="sparkleLeft" class="float-sparkle absolute -left-2 top-5 text-lg pointer-events-none select-none opacity-80">✨</span>
+        <span id="sparkleRight" class="float-sparkle absolute -right-2 bottom-6 text-lg pointer-events-none select-none opacity-80" style="animation-delay: 1.4s;">🌟</span>
+
+        <!-- Top Brass Pointer Pin -->
+        <div id="wheelPointer" class="wheel-pointer">
+          <svg width="30" height="32" viewBox="0 0 30 32" fill="none">
+            <path d="M15 30L4 10C2.5 7 4.7 3 8.2 3H21.8C25.3 3 27.5 7 26 10L15 30Z" fill="var(--pointer-color)" stroke="#FFFFFF" stroke-width="2.5"/>
+            <circle cx="15" cy="10" r="3" fill="#FFFFFF" fill-opacity="0.85"/>
+          </svg>
+        </div>
+
+        <!-- Rotating Disc with SVG Ticks & Labels -->
+        <div id="wheelDisc" class="wheel-disc smooth-spin" role="slider" tabindex="0" aria-label="Interactive pacing wheel">
+          <svg id="wheelSvg" viewBox="0 0 300 300" class="w-full h-full pointer-events-none">
+            <!-- Decorative inner ring -->
+            <circle cx="150" cy="150" r="118" fill="none" stroke="var(--accent-border)" stroke-width="1.2" stroke-dasharray="4 4" />
+            <circle cx="150" cy="150" r="76" fill="none" stroke="var(--accent-border)" stroke-width="1" opacity="0.7" />
+            <!-- Radial ticks & spoke icons injected via JS -->
+            <g id="wheelSpokes"></g>
+          </svg>
+        </div>
+
+        <!-- Center Hub Button (Tap to nudge +1 step forward!) -->
+        <button id="wheelHubBtn" type="button" class="wheel-hub" title="Tap center button to nudge +1 step">
+          <span id="hubIcon" class="text-2xl leading-none mb-0.5">📚</span>
+          <span id="hubMainText" class="font-display font-extrabold text-xs tracking-tight text-center px-1 leading-tight">Dec 21</span>
+          <span class="text-[9px] font-bold uppercase tracking-wider opacity-70 mt-0.5" style="color: var(--accent-primary);">Tap +1</span>
+        </button>
+      </div>
+
+      <!-- Anchor Controls: Step Buttons + Date/Time Picker + Today/Now Reset -->
+      <div class="w-full flex flex-col gap-2.5 pt-1">
+        <div class="flex items-center justify-between gap-2">
+          <!-- -1 Step -->
+          <button id="stepBackBtn" type="button"
+            class="px-3.5 py-2 rounded-2xl font-bold text-xs flex items-center gap-1 transition active:scale-95"
+            style="background-color: var(--accent-soft); color: var(--accent-primary); border: 1.5px solid var(--accent-border);">
+            <span>◀</span> <span id="stepBackLabel">-1 Day</span>
+          </button>
+
+          <!-- Native Date or Time Input -->
+          <div class="flex items-center justify-center">
+            <input id="anchorDateInput" type="date" aria-label="Select anchor date" />
+            <input id="anchorTimeInput" type="time" aria-label="Select anchor time" class="hidden" />
+          </div>
+
+          <!-- +1 Step -->
+          <button id="stepForwardBtn" type="button"
+            class="px-3.5 py-2 rounded-2xl font-bold text-xs flex items-center gap-1 transition active:scale-95"
+            style="background-color: var(--accent-soft); color: var(--accent-primary); border: 1.5px solid var(--accent-border);">
+            <span id="stepForwardLabel">+1 Day</span> <span>▶</span>
+          </button>
+        </div>
+
+        <!-- Helper Row: Drag Hint + Reset to Today/Now -->
+        <div class="flex items-center justify-between px-1 text-[11px]" style="color: var(--text-muted);">
+          <span>👆 Drag the wheel or tap center hub</span>
+          <button id="resetTodayBtn" type="button" class="font-bold underline decoration-dotted underline-offset-2 hover:opacity-80" style="color: var(--accent-primary);">
+            Reset to Today
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         4 MILESTONE READOUT CARDS
+         ===================================================================== -->
+    <section aria-label="Calculated Milestones" class="flex flex-col gap-2.5">
+      <div class="flex items-center justify-between px-1">
+        <h3 class="font-display font-bold text-xs uppercase tracking-wider" style="color: var(--text-muted);">
+          Your Pacing Milestones
+        </h3>
+        <span id="anchorBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-primary);">
+          Target: Dec 21
+        </span>
+      </div>
+
+      <div id="milestonesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <!-- 4 Milestone cards injected via JS -->
+      </div>
+
+      <!-- Cozy Encouraging Micro-Copy Box -->
+      <div class="rounded-2xl px-3.5 py-2.5 text-xs flex items-start gap-2.5 cozy-card">
+        <span id="cozyTipIcon" class="text-base leading-none mt-0.5">🍵</span>
+        <p id="cozyTipText" class="leading-relaxed" style="color: var(--text-muted);">
+          Take it one calm block at a time. Small steady sessions beat last-minute cramming.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MINIMAL HANDLEVAULT FOOTER
+         ===================================================================== -->
+    <footer class="text-center pt-2 pb-4 flex flex-col items-center gap-1">
+      <p class="font-display font-bold text-xs" style="color: var(--text-main);">
+        HandleVault · Magic Wheels
+      </p>
+      <p class="text-[11px]" style="color: var(--text-muted);">
+        100% client-side · All wheel settings stay locally in your browser.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC (ZERO BACKEND, LOCALSTORAGE, WEB AUDIO TICK, SVG DIAL)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. SIGNATURE HANDLEVAULT PASTEL THEMES (7 PALETTES)
+         ------------------------------------------------------------------- */
+      const THEMES = [
+        { id: 'cream',    name: 'Warm Cream',    swatch: '#FDF8F0', ring: '#D97706' },
+        { id: 'white',    name: 'Crisp White',   swatch: '#FFFFFF', ring: '#64748B' },
+        { id: 'yellow',   name: 'Yellow Pad',    swatch: '#FEF9C3', ring: '#CA8A04' },
+        { id: 'matcha',   name: 'Matcha Green',  swatch: '#ECFDF5', ring: '#059669' },
+        { id: 'rose',     name: 'Rose Tint',     swatch: '#FFF1F2', ring: '#E11D48' },
+        { id: 'sky',      name: 'Sky Blue',      swatch: '#F0F9FF', ring: '#0284C7' },
+        { id: 'lavender', name: 'Soft Lavender', swatch: '#F5F3FF', ring: '#7C3AED' }
+      ];
+
+      /* -------------------------------------------------------------------
+         2. 5 MAGIC WHEEL MODES CONFIGURATION
+         ------------------------------------------------------------------- */
+      const MODES = {
+        exam: {
+          id: 'exam',
+          tabLabel: 'Exam & Review',
+          icon: '📚',
+          sparkles: ['✨', '📝'],
+          title: 'Exam & Review Wheel',
+          subtitle: 'Dial to your Target Exam Date',
+          inputType: 'date',
+          stepUnitLabel: '1 Day',
+          resetLabel: 'Reset (+14d)',
+          degreesPerStep: 15, // 24 ticks per rotation = 15 deg per day
+          wheelLabels: ['EXAM', 'REST', 'RECALL', 'MOCK', 'STUDY', 'START'],
+          subOptions: null,
+          getDefaultAnchor: () => addDaysISO(todayISO(), 14),
+          getTip: () => 'Steady recall beats all-nighters. Protect your Cozy Rest Day before the exam!',
+          calculate: (anchorStr) => {
+            const target = parseISODate(anchorStr);
+            return [
+              {
+                icon: '📖',
+                title: 'New Topics Cutoff',
+                value: formatShortDate(addDays(target, -14)),
+                note: '14 days before · Finish learning new chapters'
+              },
+              {
+                icon: '✍️',
+                title: 'Final Mock Exam',
+                value: formatShortDate(addDays(target, -7)),
+                note: '7 days before · Timed practice run'
+              },
+              {
+                icon: '🧠',
+                title: 'Pure Recall Phase',
+                value: formatShortDate(addDays(target, -3)),
+                note: '3 days before · Flashcards & active blurting'
+              },
+              {
+                icon: '🍵',
+                title: 'Cozy Rest Day',
+                value: formatShortDate(addDays(target, -1)),
+                note: '1 day before · Light review & early sleep'
+              }
+            ];
+          }
+        },
+
+        baking: {
+          id: 'baking',
+          tabLabel: 'Baking & Dough',
+          icon: '🥖',
+          sparkles: ['🌾', '🧈'],
+          title: 'Baking & Dough Wheel',
+          subtitle: 'Dial to your Dough Mix Time',
+          inputType: 'time',
+          stepUnitLabel: '15 Mins',
+          resetLabel: 'Set to Now',
+          degreesPerStep: 15, // 24 ticks = 15 mins per step (6 hours full circle)
+          wheelLabels: ['MIX', 'FOLD', 'BULK', 'SHAPE', 'PROOF', 'BAKE'],
+          subOptions: [
+            { id: 'cool', label: '❄️ Cool Room' },
+            { id: 'warm', label: '☀️ Warm Room' }
+          ],
+          defaultSubOption: 'warm',
+          getDefaultAnchor: () => '08:00',
+          getTip: (sub) => sub === 'cool'
+            ? 'Cool kitchen slows yeast gently—great for deeper flavor without rushing.'
+            : 'Warm Philippine weather speeds up fermentation—watch the dough puffiness, not just the clock!',
+          calculate: (anchorTime, sub) => {
+            const baseMins = timeToMinutes(anchorTime);
+            const isCool = sub === 'cool';
+            const offsets = isCool
+              ? [45, 210, 300, 360] // +45m, +3.5h, +5h, +6h
+              : [30, 150, 210, 270]; // +30m, +2.5h, +3.5h, +4.5h
+            return [
+              {
+                icon: '🙌',
+                title: 'Stretch & Fold',
+                value: minutesToTime12(baseMins + offsets[0]),
+                note: `+${offsets[0]} mins · Gentle coil folds for strength`
+              },
+              {
+                icon: '🫧',
+                title: 'Bulk Rise Done',
+                value: minutesToTime12(baseMins + offsets[1]),
+                note: `+${(offsets[1] / 60).toFixed(1)} hrs · Dough looks airy & domed`
+              },
+              {
+                icon: '🥐',
+                title: 'Shaping & Final Proof',
+                value: minutesToTime12(baseMins + offsets[2]),
+                note: `+${(offsets[2] / 60).toFixed(1)} hrs · Shape rolls & rest on tray`
+              },
+              {
+                icon: '🔥',
+                title: 'Oven Bake Time',
+                value: minutesToTime12(baseMins + offsets[3]),
+                note: `+${(offsets[3] / 60).toFixed(1)} hrs · Preheat & bake golden brown`
+              }
+            ];
+          }
+        },
+
+        sleep: {
+          id: 'sleep',
+          tabLabel: 'Sleep & Energy',
+          icon: '🌙',
+          sparkles: ['💤', '⭐'],
+          title: 'Sleep & Energy Wheel',
+          subtitle: 'Dial to your Morning Wake-Up Time',
+          inputType: 'time',
+          stepUnitLabel: '15 Mins',
+          resetLabel: 'Set 7:00 AM',
+          degreesPerStep: 15,
+          wheelLabels: ['WAKE', 'FOCUS', 'NAP', 'NO CAFF', 'WIND', 'SLEEP'],
+          subOptions: null,
+          getDefaultAnchor: () => '07:00',
+          getTip: () => 'Keeping a 20-minute cap on afternoon naps refreshes your mind without ruining nighttime sleep.',
+          calculate: (anchorTime) => {
+            const wakeMins = timeToMinutes(anchorTime);
+            return [
+              {
+                icon: '⚡',
+                title: 'Deep Focus Peak',
+                value: minutesToTime12(wakeMins + 150),
+                note: '+2.5 hrs · Best window for hardest tasks'
+              },
+              {
+                icon: '🛋️',
+                title: 'Power Nap Window',
+                value: minutesToTime12(wakeMins + 390),
+                note: '+6.5 hrs · Keep nap strictly 15–20 mins'
+              },
+              {
+                icon: '☕',
+                title: 'Last Caffeine Cutoff',
+                value: minutesToTime12(wakeMins + 480),
+                note: '+8.0 hrs · Switch to water or herbal tea'
+              },
+              {
+                icon: '🛌',
+                title: 'Ideal Bedtime',
+                value: minutesToTime12(wakeMins + 960),
+                note: '+16.0 hrs · Targets 5 full 90-min sleep cycles'
+              }
+            ];
+          }
+        },
+
+        garden: {
+          id: 'garden',
+          tabLabel: 'Home Garden',
+          icon: '🌱',
+          sparkles: ['🌿', '💧'],
+          title: 'Home Garden Wheel',
+          subtitle: 'Dial to your Seed Planting Date',
+          inputType: 'date',
+          stepUnitLabel: '1 Day',
+          resetLabel: 'Planted Today',
+          degreesPerStep: 15,
+          wheelLabels: ['SEED', 'SPROUT', 'FEED', 'THIN', 'GROW', 'HARVEST'],
+          subOptions: [
+            { id: 'pechay', label: '🥬 Pechay' },
+            { id: 'tomato', label: '🍅 Tomato' },
+            { id: 'sili',   label: '🌶️ Sili' }
+          ],
+          defaultSubOption: 'pechay',
+          getDefaultAnchor: () => todayISO(),
+          getTip: (sub) => {
+            if (sub === 'tomato') return 'Cherry tomatoes love morning sun and steady watering at the soil base.';
+            if (sub === 'sili') return 'Sili plants thrive in warm spots—pinch early flowers for a bushier harvest!';
+            return 'Pechay grows fast! Keep soil evenly moist like a wrung-out sponge.';
+          },
+          calculate: (anchorStr, sub) => {
+            const planted = parseISODate(anchorStr);
+            const schedules = {
+              pechay: [4, 12, 18, 30],
+              tomato: [7, 21, 30, 65],
+              sili:   [10, 25, 35, 75]
+            };
+            const d = schedules[sub] || schedules.pechay;
+            return [
+              {
+                icon: '🌱',
+                title: 'Sprouting Check',
+                value: formatShortDate(addDays(planted, d[0])),
+                note: `Day ${d[0]} · Tiny cotyledon leaves appear`
+              },
+              {
+                icon: '🧪',
+                title: 'First Gentle Fertilizer',
+                value: formatShortDate(addDays(planted, d[1])),
+                note: `Day ${d[1]} · Diluted compost tea or worm castings`
+              },
+              {
+                icon: '🪴',
+                title: 'Transplant / Thinning',
+                value: formatShortDate(addDays(planted, d[2])),
+                note: `Day ${d[2]} · Give roots breathing room`
+              },
+              {
+                icon: '🧺',
+                title: 'Harvest Window',
+                value: formatShortDate(addDays(planted, d[3])),
+                note: `Day ${d[3]}+ · Ready for fresh kitchen picking`
+              }
+            ];
+          }
+        },
+
+        payday: {
+          id: 'payday',
+          tabLabel: 'Payday Pacing',
+          icon: '💸',
+          sparkles: ['🪙', '🍀'],
+          title: 'Payday Pacing Wheel',
+          subtitle: 'Dial to your Last Sahod Date',
+          inputType: 'date',
+          stepUnitLabel: '1 Day',
+          resetLabel: 'Sahod Today',
+          degreesPerStep: 15,
+          wheelLabels: ['SAHOD', 'SAFE', 'PACE', 'SLOW', 'ALERT', 'NEXT'],
+          subOptions: [
+            { id: '15', label: '15-Day Cycle' },
+            { id: '30', label: '30-Day Cycle' }
+          ],
+          defaultSubOption: '15',
+          getDefaultAnchor: () => todayISO(),
+          getTip: () => 'Set aside savings and bills on Day 1 so your Safe Zone feels genuinely worry-free.',
+          calculate: (anchorStr, sub) => {
+            const sahod = parseISODate(anchorStr);
+            const is30 = sub === '30';
+            if (!is30) {
+              return [
+                {
+                  icon: '🟢',
+                  title: 'Safe Zone',
+                  value: `${formatShortDate(sahod)} – ${formatShortDate(addDays(sahod, 5))}`,
+                  note: 'Days 1–6 · Bills paid, normal daily budget'
+                },
+                {
+                  icon: '🟡',
+                  title: 'Mindful Pace Zone',
+                  value: `${formatShortDate(addDays(sahod, 6))} – ${formatShortDate(addDays(sahod, 10))}`,
+                  note: 'Days 7–11 · Skip impulse checkout carts'
+                },
+                {
+                  icon: '🟠',
+                  title: 'Slow-Down Zone',
+                  value: `${formatShortDate(addDays(sahod, 11))} – ${formatShortDate(addDays(sahod, 12))}`,
+                  note: 'Days 12–13 · Baon & home-cooked meals mode'
+                },
+                {
+                  icon: '🚨',
+                  title: 'Petsa de Peligro Alert',
+                  value: `${formatShortDate(addDays(sahod, 13))} – ${formatShortDate(addDays(sahod, 14))}`,
+                  note: 'Last 2 days · Hold tight until next sahod!'
+                }
+              ];
+            } else {
+              return [
+                {
+                  icon: '🟢',
+                  title: 'Safe Zone',
+                  value: `${formatShortDate(sahod)} – ${formatShortDate(addDays(sahod, 11))}`,
+                  note: 'Days 1–12 · Core bills & steady weekly budget'
+                },
+                {
+                  icon: '🟡',
+                  title: 'Mindful Pace Zone',
+                  value: `${formatShortDate(addDays(sahod, 12))} – ${formatShortDate(addDays(sahod, 21))}`,
+                  note: 'Days 13–22 · Check mid-month wallet balance'
+                },
+                {
+                  icon: '🟠',
+                  title: 'Slow-Down Zone',
+                  value: `${formatShortDate(addDays(sahod, 22))} – ${formatShortDate(addDays(sahod, 26))}`,
+                  note: 'Days 23–27 · Stick strictly to essentials'
+                },
+                {
+                  icon: '🚨',
+                  title: 'Petsa de Peligro Alert',
+                  value: `${formatShortDate(addDays(sahod, 27))} – ${formatShortDate(addDays(sahod, 29))}`,
+                  note: 'Last 3 days · Final stretch before next sahod'
+                }
+              ];
+            }
+          }
+        }
+      };
+
+      /* -------------------------------------------------------------------
+         3. LOCALSTORAGE STATE MANAGEMENT
+         ------------------------------------------------------------------- */
+      const STORAGE_KEY = 'handlevault_magic_wheels_v1';
+
+      function buildInitialState() {
+        const defaultModesState = {};
+        Object.keys(MODES).forEach((key) => {
+          defaultModesState[key] = {
+            anchor: MODES[key].getDefaultAnchor(),
+            subOption: MODES[key].defaultSubOption || null,
+            rotation: 0
+          };
+        });
+
+        const fallback = {
+          activeMode: 'exam',
+          theme: 'cream',
+          soundEnabled: true,
+          modes: defaultModesState
+        };
+
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (!saved || typeof saved !== 'object') return fallback;
+          return {
+            activeMode: MODES[saved.activeMode] ? saved.activeMode : fallback.activeMode,
+            theme: THEMES.some((t) => t.id === saved.theme) ? saved.theme : fallback.theme,
+            soundEnabled: typeof saved.soundEnabled === 'boolean' ? saved.soundEnabled : true,
+            modes: {
+              ...defaultModesState,
+              ...(saved.modes || {})
+            }
+          };
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      let appState = buildInitialState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          // Ignore quota/private mode errors gracefully
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         4. GENTLE WEB AUDIO API TACTILE PAPER CLICK
+         ------------------------------------------------------------------- */
+      let audioCtx = null;
+
+      function playPaperTick(isAccent = false) {
+        if (!appState.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          // Warm marimba/wood-paper pop
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(isAccent ? 660 : 480, now);
+          osc.frequency.exponentialRampToValueAtTime(isAccent ? 280 : 190, now + 0.045);
+
+          gain.gain.setValueAtTime(isAccent ? 0.09 : 0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } catch (e) {
+          // Silently ignore audio restrictions
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         5. DATE & TIME PURE HELPERS
+         ------------------------------------------------------------------- */
+      function todayISO() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function nowTimeHHMM() {
+        const d = new Date();
+        const hh = String(d.getHours()).padStart(2, '0');
+        const min = String(Math.floor(d.getMinutes() / 15) * 15).padStart(2, '0');
+        return `${hh}:${min}`;
+      }
+
+      function parseISODate(isoStr) {
+        const [y, m, d] = (isoStr || todayISO()).split('-').map(Number);
+        return new Date(y, (m || 1) - 1, d || 1, 12, 0, 0);
+      }
+
+      function addDays(dateObj, days) {
+        const copy = new Date(dateObj.getTime());
+        copy.setDate(copy.getDate() + days);
+        return copy;
+      }
+
+      function addDaysISO(isoStr, days) {
+        const d = addDays(parseISODate(isoStr), days);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function formatShortDate(dateObj) {
+        return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      }
+
+      function timeToMinutes(hhmm) {
+        const [h, m] = (hhmm || '08:00').split(':').map(Number);
+        return ((h || 0) * 60 + (m || 0)) % 1440;
+      }
+
+      function minutesToHHMM(totalMins) {
+        const wrapped = ((totalMins % 1440) + 1440) % 1440;
+        const h = Math.floor(wrapped / 60);
+        const m = wrapped % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      }
+
+      function minutesToTime12(totalMins) {
+        const wrapped = ((totalMins % 1440) + 1440) % 1440;
+        let h = Math.floor(wrapped / 60);
+        const m = wrapped % 60;
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12;
+        if (h === 0) h = 12;
+        return `${h}:${String(m).padStart(2, '0')} ${ampm}`;
+      }
+
+      /* -------------------------------------------------------------------
+         6. DOM REFERENCES
+         ------------------------------------------------------------------- */
+      const themeDotsEl = document.getElementById('themeDots');
+      const modeTabsEl = document.getElementById('modeTabs');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIconEl = document.getElementById('soundIcon');
+      const soundLabelEl = document.getElementById('soundLabel');
+
+      const modeTitleEl = document.getElementById('modeTitle');
+      const modeSubtitleEl = document.getElementById('modeSubtitle');
+      const subOptionContainerEl = document.getElementById('subOptionContainer');
+
+      const wheelDiscEl = document.getElementById('wheelDisc');
+      const wheelSpokesEl = document.getElementById('wheelSpokes');
+      const wheelPointerEl = document.getElementById('wheelPointer');
+      const wheelHubBtn = document.getElementById('wheelHubBtn');
+      const hubIconEl = document.getElementById('hubIcon');
+      const hubMainTextEl = document.getElementById('hubMainText');
+      const sparkleLeftEl = document.getElementById('sparkleLeft');
+      const sparkleRightEl = document.getElementById('sparkleRight');
+
+      const stepBackBtn = document.getElementById('stepBackBtn');
+      const stepForwardBtn = document.getElementById('stepForwardBtn');
+      const stepBackLabelEl = document.getElementById('stepBackLabel');
+      const stepForwardLabelEl = document.getElementById('stepForwardLabel');
+      const anchorDateInput = document.getElementById('anchorDateInput');
+      const anchorTimeInput = document.getElementById('anchorTimeInput');
+      const resetTodayBtn = document.getElementById('resetTodayBtn');
+
+      const anchorBadgeEl = document.getElementById('anchorBadge');
+      const milestonesGridEl = document.getElementById('milestonesGrid');
+      const cozyTipIconEl = document.getElementById('cozyTipIcon');
+      const cozyTipTextEl = document.getElementById('cozyTipText');
+
+      /* -------------------------------------------------------------------
+         7. RENDER FUNCTIONS
+         ------------------------------------------------------------------- */
+      function applyTheme(themeId) {
+        document.body.setAttribute('data-theme', themeId);
+        appState.theme = themeId;
+        saveState();
+        renderThemeDots();
+      }
+
+      function renderThemeDots() {
+        themeDotsEl.innerHTML = '';
+        THEMES.forEach((t) => {
+          const isActive = appState.theme === t.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = t.name;
+          btn.setAttribute('aria-label', `${t.name} theme`);
+          btn.className = `w-5 h-5 rounded-full transition-transform ${isActive ? 'scale-125 ring-2 ring-offset-1' : 'hover:scale-110 opacity-85'}`;
+          btn.style.backgroundColor = t.swatch;
+          btn.style.border = `1.5px solid ${t.ring}`;
+          if (isActive) {
+            btn.style.setProperty('--tw-ring-color', t.ring);
+          }
+          btn.addEventListener('click', () => {
+            playPaperTick(true);
+            applyTheme(t.id);
+          });
+          themeDotsEl.appendChild(btn);
+        });
+      }
+
+      function renderSoundButton() {
+        soundIconEl.textContent = appState.soundEnabled ? '🔊' : '🔇';
+        soundLabelEl.textContent = appState.soundEnabled ? 'Soft Tick' : 'Muted';
+      }
+
+      function renderModeTabs() {
+        modeTabsEl.innerHTML = '';
+        Object.values(MODES).forEach((m) => {
+          const isActive = appState.activeMode === m.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition active:scale-95 whitespace-nowrap';
+          if (isActive) {
+            btn.style.backgroundColor = 'var(--accent-primary)';
+            btn.style.color = '#FFFFFF';
+            btn.style.boxShadow = '0 4px 12px rgba(0,0,0,0.12)';
+          } else {
+            btn.style.backgroundColor = 'var(--bg-card)';
+            btn.style.color = 'var(--text-main)';
+            btn.style.border = '1.5px solid var(--accent-border)';
+          }
+          btn.innerHTML = `<span>${m.icon}</span><span>${m.tabLabel}</span>`;
+          btn.addEventListener('click', () => {
+            if (appState.activeMode !== m.id) {
+              appState.activeMode = m.id;
+              saveState();
+              playPaperTick(true);
+              renderAll();
+            }
+          });
+          modeTabsEl.appendChild(btn);
+        });
+      }
+
+      function renderWheelSVG(modeConfig) {
+        // Draw 24 crisp radial ticks + 6 sector labels around the paper dial
+        const totalTicks = 24;
+        let svgContent = '';
+
+        for (let i = 0; i < totalTicks; i++) {
+          const angleDeg = i * (360 / totalTicks);
+          const isMajor = i % 4 === 0;
+          const rOuter = 142;
+          const rInner = isMajor ? 126 : 133;
+          const rad = ((angleDeg - 90) * Math.PI) / 180;
+
+          const x1 = (150 + rInner * Math.cos(rad)).toFixed(2);
+          const y1 = (150 + rInner * Math.sin(rad)).toFixed(2);
+          const x2 = (150 + rOuter * Math.cos(rad)).toFixed(2);
+          const y2 = (150 + rOuter * Math.sin(rad)).toFixed(2);
+
+          svgContent += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isMajor ? 'var(--accent-primary)' : 'var(--text-muted)'}" stroke-width="${isMajor ? '2.4' : '1.3'}" stroke-linecap="round" opacity="${isMajor ? '0.95' : '0.45'}" />`;
+
+          if (isMajor) {
+            const labelIdx = i / 4;
+            const labelText = modeConfig.wheelLabels[labelIdx] || '';
+            const rLabel = 98;
+            const lx = (150 + rLabel * Math.cos(rad)).toFixed(2);
+            const ly = (150 + rLabel * Math.sin(rad)).toFixed(2);
+            svgContent += `
+              <text x="${lx}" y="${ly}"
+                fill="var(--text-main)"
+                font-size="9.5"
+                font-weight="800"
+                font-family="Nunito, sans-serif"
+                text-anchor="middle"
+                dominant-baseline="middle"
+                transform="rotate(${angleDeg}, ${lx}, ${ly})"
+                opacity="0.82">${labelText}</text>
+            `;
+          }
+        }
+
+        wheelSpokesEl.innerHTML = svgContent;
+      }
+
+      function bouncePointer() {
+        wheelPointerEl.classList.remove('tick-bounce');
+        void wheelPointerEl.offsetWidth; // trigger reflow
+        wheelPointerEl.classList.add('tick-bounce');
+        setTimeout(() => wheelPointerEl.classList.remove('tick-bounce'), 130);
+      }
+
+      function renderActiveMode() {
+        const mode = MODES[appState.activeMode];
+        const mState = appState.modes[mode.id];
+
+        // Header & Sparkles
+        modeTitleEl.innerHTML = `<span>${mode.icon}</span> <span>${mode.title}</span>`;
+        modeSubtitleEl.textContent = mode.subtitle;
+        sparkleLeftEl.textContent = mode.sparkles[0];
+        sparkleRightEl.textContent = mode.sparkles[1];
+
+        // Sub-options (Cool/Warm, Pechay/Tomato/Sili, 15/30-Day)
+        if (mode.subOptions && mode.subOptions.length > 0) {
+          subOptionContainerEl.classList.remove('hidden');
+          subOptionContainerEl.innerHTML = '';
+          mode.subOptions.forEach((opt) => {
+            const active = mState.subOption === opt.id;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold transition';
+            if (active) {
+              btn.style.backgroundColor = 'var(--accent-primary)';
+              btn.style.color = '#FFFFFF';
+            } else {
+              btn.style.color = 'var(--text-muted)';
+            }
+            btn.textContent = opt.label;
+            btn.addEventListener('click', () => {
+              mState.subOption = opt.id;
+              saveState();
+              playPaperTick(true);
+              renderActiveMode();
+            });
+            subOptionContainerEl.appendChild(btn);
+          });
+        } else {
+          subOptionContainerEl.classList.add('hidden');
+        }
+
+        // Wheel SVG & Rotation
+        renderWheelSVG(mode);
+        wheelDiscEl.style.transform = `rotate(${mState.rotation}deg)`;
+
+        // Hub & Input Sync
+        hubIconEl.textContent = mode.icon;
+        stepBackLabelEl.textContent = `-${mode.stepUnitLabel}`;
+        stepForwardLabelEl.textContent = `+${mode.stepUnitLabel}`;
+        resetTodayBtn.textContent = mode.resetLabel;
+
+        let formattedAnchor = '';
+        if (mode.inputType === 'date') {
+          anchorDateInput.classList.remove('hidden');
+          anchorTimeInput.classList.add('hidden');
+          anchorDateInput.value = mState.anchor;
+          formattedAnchor = formatShortDate(parseISODate(mState.anchor));
+        } else {
+          anchorTimeInput.classList.remove('hidden');
+          anchorDateInput.classList.add('hidden');
+          anchorTimeInput.value = mState.anchor;
+          formattedAnchor = minutesToTime12(timeToMinutes(mState.anchor));
+        }
+
+        hubMainTextEl.textContent = formattedAnchor;
+        anchorBadgeEl.textContent = `Anchor: ${formattedAnchor}`;
+
+        // Calculate & Render 4 Milestone Cards
+        const milestones = mode.calculate(mState.anchor, mState.subOption);
+        milestonesGridEl.innerHTML = '';
+        milestones.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'cozy-card rounded-2xl p-3.5 flex flex-col justify-between gap-1.5 milestone-refresh';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-bold flex items-center gap-1.5" style="color: var(--text-muted);">
+                <span class="text-base">${item.icon}</span>
+                <span>${item.title}</span>
+              </span>
+            </div>
+            <div class="font-display font-extrabold text-base sm:text-lg tracking-tight" style="color: var(--text-main);">
+              ${item.value}
+            </div>
+            <p class="text-[11px] leading-snug" style="color: var(--text-muted);">
+              ${item.note}
+            </p>
+          `;
+          milestonesGridEl.appendChild(card);
+        });
+
+        // Cozy Tip
+        cozyTipIconEl.textContent = mode.icon;
+        cozyTipTextEl.textContent = mode.getTip(mState.subOption);
+      }
+
+      function renderAll() {
+        applyTheme(appState.theme);
+        renderSoundButton();
+        renderModeTabs();
+        renderActiveMode();
+      }
+
+      /* -------------------------------------------------------------------
+         8. STEPPING & INTERACTIVE DRAG / SPIN PHYSICS
+         ------------------------------------------------------------------- */
+      function stepAnchor(steps) {
+        if (steps === 0) return;
+        const mode = MODES[appState.activeMode];
+        const mState = appState.modes[mode.id];
+
+        if (mode.inputType === 'date') {
+          mState.anchor = addDaysISO(mState.anchor, steps);
+        } else {
+          const currentMins = timeToMinutes(mState.anchor);
+          mState.anchor = minutesToHHMM(currentMins + steps * 15);
+        }
+
+        mState.rotation += steps * mode.degreesPerStep;
+        saveState();
+        playPaperTick(false);
+        bouncePointer();
+        renderActiveMode();
+      }
+
+      // Direct Pointer/Touch Dragging on the Wheel
+      let isDragging = false;
+      let lastPointerAngle = 0;
+      let accumulatedDelta = 0;
+
+      function getPointerAngle(clientX, clientY) {
+        const rect = wheelDiscEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
+      }
+
+      wheelDiscEl.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        wheelDiscEl.classList.remove('smooth-spin');
+        wheelDiscEl.setPointerCapture(e.pointerId);
+        lastPointerAngle = getPointerAngle(e.clientX, e.clientY);
+        accumulatedDelta = 0;
+      });
+
+      wheelDiscEl.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const currentAngle = getPointerAngle(e.clientX, e.clientY);
+        let delta = currentAngle - lastPointerAngle;
+
+        // Normalize wrap-around across -180 / +180 boundary
+        if (delta > 180) delta -= 360;
+        if (delta < -180) delta += 360;
+
+        lastPointerAngle = currentAngle;
+        accumulatedDelta += delta;
+
+        const mode = MODES[appState.activeMode];
+        const mState = appState.modes[mode.id];
+        const degPerStep = mode.degreesPerStep;
+
+        // Smooth visual rotation while dragging
+        mState.rotation += delta;
+        wheelDiscEl.style.transform = `rotate(${mState.rotation}deg)`;
+
+        // Trigger discrete day/time steps each time we cross a tick threshold
+        if (Math.abs(accumulatedDelta) >= degPerStep) {
+          const stepsTriggered = Math.trunc(accumulatedDelta / degPerStep);
+          accumulatedDelta -= stepsTriggered * degPerStep;
+
+          if (mode.inputType === 'date') {
+            mState.anchor = addDaysISO(mState.anchor, stepsTriggered);
+          } else {
+            mState.anchor = minutesToHHMM(timeToMinutes(mState.anchor) + stepsTriggered * 15);
+          }
+
+          saveState();
+          playPaperTick(false);
+          bouncePointer();
+          renderActiveMode();
+        }
+      });
+
+      function endWheelDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        wheelDiscEl.classList.add('smooth-spin');
+        try {
+          if (e && e.pointerId !== undefined) {
+            wheelDiscEl.releasePointerCapture(e.pointerId);
+          }
+        } catch (err) {}
+
+        // Gentle magnetic snap to nearest tick angle
+        const mode = MODES[appState.activeMode];
+        const mState = appState.modes[mode.id];
+        const degPerStep = mode.degreesPerStep;
+        mState.rotation = Math.round(mState.rotation / degPerStep) * degPerStep;
+        wheelDiscEl.style.transform = `rotate(${mState.rotation}deg)`;
+        saveState();
+      }
+
+      wheelDiscEl.addEventListener('pointerup', endWheelDrag);
+      wheelDiscEl.addEventListener('pointercancel', endWheelDrag);
+
+      // Keyboard arrow support when wheel has focus
+      wheelDiscEl.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          stepAnchor(1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          stepAnchor(-1);
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         9. BUTTON & INPUT EVENT LISTENERS
+         ------------------------------------------------------------------- */
+      soundToggleBtn.addEventListener('click', () => {
+        appState.soundEnabled = !appState.soundEnabled;
+        saveState();
+        renderSoundButton();
+        if (appState.soundEnabled) playPaperTick(true);
+      });
+
+      wheelHubBtn.addEventListener('click', () => {
+        stepAnchor(1);
+      });
+
+      stepBackBtn.addEventListener('click', () => {
+        stepAnchor(-1);
+      });
+
+      stepForwardBtn.addEventListener('click', () => {
+        stepAnchor(1);
+      });
+
+      anchorDateInput.addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const mode = MODES[appState.activeMode];
+        const mState = appState.modes[mode.id];
+        const oldDate = parseISODate(mState.anchor);
+        const newDate = parseISODate(e.target.value);
+        const diffDays = Math.round((newDate - oldDate) / (1000 * 60 * 60 * 24));
+
+        mState.anchor = e.target.value;
+        mState.rotation += diffDays * mode.degreesPerStep;
+        saveState();
+        playPaperTick(true);
+        bouncePointer();
+        renderActiveMode();
+      });
+
+      anchorTimeInput.addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const mode = MODES[appState.activeMode];
+        const mState = appState.modes[mode.id];
+        const oldMins = timeToMinutes(mState.anchor);
+        const newMins = timeToMinutes(e.target.value);
+        const diffSteps = Math.round((newMins - oldMins) / 15);
+
+        mState.anchor = e.target.value;
+        mState.rotation += diffSteps * mode.degreesPerStep;
+        saveState();
+        playPaperTick(true);
+        bouncePointer();
+        renderActiveMode();
+      });
+
+      resetTodayBtn.addEventListener('click', () => {
+        const mode = MODES[appState.activeMode];
+        const mState = appState.modes[mode.id];
+        mState.anchor = mode.id === 'baking' ? nowTimeHHMM() : mode.getDefaultAnchor();
+        mState.rotation += 180; // Fun half-spin reset animation
+        saveState();
+        playPaperTick(true);
+        bouncePointer();
+        renderActiveMode();
+      });
+
+      // Boot the app!
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
