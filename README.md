@@ -2,6 +2,9 @@
 
 Five cozy one-turn wheels for exam review, baking dough, sleep rhythm, home gardening, and payday pacing — mobile-first, zero backend, pastel UI. Part of the **HandleVault** ecosystem.
 
+## Live Demo
+👉 **[Open Live View](https://handlevault-official.github.io/magic-wheel-studio/)**
+
 ## Features
 - **9 One-Turn Pacing Wheels**: Exam & Review, Baking & Dough, Sleep & Energy, Home Garden, Payday Pacing, Walk & 5K, Meal & Hydration, Desk Stretch, and Muscle Recovery.
 - **Tactile & Calm Controls**: Drag or rotate the dial directly, tap the center hub for a `+1` step nudge, use `-1` / `+1` buttons, or pick a date/time directly.
