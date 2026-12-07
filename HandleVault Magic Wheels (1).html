@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HandleVault · Magic Wheels</title>
+  <style>
+    /* =========================================================================
+       1. HANDLEVAULT DESIGN TOKENS & 7 SIGNATURE PASTEL THEMES
+       ========================================================================= */
+    :root {
+      --bg-page: #fdf8f0;
+      --bg-surface: #fffdf9;
+      --bg-surface-alt: #f6ede0;
+      --bg-pill: #efe3d0;
+      --accent: #c27828;
+      --accent-hover: #a86219;
+      --accent-soft: #fdefd8;
+      --accent-text: #ffffff;
+      --border-soft: #e6d5be;
+      --text-main: #3b3024;
+      --text-muted: #7b6b58;
+      --pointer-color: #d97706;
+      --tick-major: #c27828;
+      --tick-minor: #cbb89d;
+      --shadow-card: 0 10px 26px -8px rgba(59, 48, 36, 0.08);
+      --shadow-wheel: 0 16px 36px -10px rgba(59, 48, 36, 0.14), inset 0 2px 8px rgba(255, 255, 255, 0.9);
+    }
+
+    [data-theme="cream"] {
+      --bg-page: #fdf8f0;
+      --bg-surface: #fffdf9;
+      --bg-surface-alt: #f6ede0;
+      --bg-pill: #efe3d0;
+      --accent: #c27828;
+      --accent-hover: #a86219;
+      --accent-soft: #fdefd8;
+      --accent-text: #ffffff;
+      --border-soft: #e6d5be;
+      --text-main: #3b3024;
+      --text-muted: #7b6b58;
+      --pointer-color: #d97706;
+      --tick-major: #c27828;
+      --tick-minor: #cbb89d;
+    }
+
+    [data-theme="matcha"] {
+      --bg-page: #ecfdf5;
+      --bg-surface: #f8fefb;
+      --bg-surface-alt: #d1fae5;
+      --bg-pill: #a7f3d0;
+      --accent: #047857;
+      --accent-hover: #065f46;
+      --accent-soft: #d1fae5;
+      --accent-text: #ffffff;
+      --border-soft: #a7f3d0;
+      --text-main: #064e3b;
+      --text-muted: #3b7a67;
+      --pointer-color: #059669;
+      --tick-major: #047857;
+      --tick-minor: #7dd3b0;
+    }
+
+    [data-theme="rose"] {
+      --bg-page: #fff1f2;
+      --bg-surface: #fff9fa;
+      --bg-surface-alt: #ffe4e6;
+      --bg-pill: #fecdd3;
+      --accent: #be123c;
+      --accent-hover: #9f1239;
+      --accent-soft: #ffe4e6;
+      --accent-text: #ffffff;
+      --border-soft: #fecdd3;
+      --text-main: #4c0519;
+      --text-muted: #88394e;
+      --pointer-color: #e11d48;
+      --tick-major: #be123c;
+      --tick-minor: #fda4af;
+    }
+
+    [data-theme="sky"] {
+      --bg-page: #f0f9ff;
+      --bg-surface: #f8fcff;
+      --bg-surface-alt: #e0f2fe;
+      --bg-pill: #bae6fd;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --accent-soft: #e0f2fe;
+      --accent-text: #ffffff;
+      --border-soft: #bae6fd;
+      --text-main: #0c4a6e;
+      --text-muted: #467896;
+      --pointer-color: #0284c7;
+      --tick-major: #0369a1;
+      --tick-minor: #7dd3fc;
+    }
+
+    [data-theme="lavender"] {
+      --bg-page: #f5f3ff;
+      --bg-surface: #faf9ff;
+      --bg-surface-alt: #ede9fe;
+      --bg-pill: #ddd6fe;
+      --accent: #6d28d9;
+      --accent-hover: #5b21b6;
+      --accent-soft: #ede9fe;
+      --accent-text: #ffffff;
+      --border-soft: #ddd6fe;
+      --text-main: #2e1065;
+      --text-muted: #6b5794;
+      --pointer-color: #7c3aed;
+      --tick-major: #6d28d9;
+      --tick-minor: #c4b5fd;
+    }
+
+    [data-theme="peach"] {
+      --bg-page: #fff5ee;
+      --bg-surface: #fffaf6;
+      --bg-surface-alt: #ffe4d4;
+      --bg-pill: #ffd2b8;
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --accent-soft: #ffedd5;
+      --accent-text: #ffffff;
+      --border-soft: #fed7aa;
+      --text-main: #431407;
+      --text-muted: #8c4a32;
+      --pointer-color: #ea580c;
+      --tick-major: #c2410c;
+      --tick-minor: #fdba74;
+    }
+
+    [data-theme="mint"] {
+      --bg-page: #f0fdfa;
+      --bg-surface: #f7fefd;
+      --bg-surface-alt: #ccfBF1;
+      --bg-pill: #99f6e4;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #ccfbf1;
+      --accent-text: #ffffff;
+      --border-soft: #99f6e4;
+      --text-main: #134e4a;
+      --text-muted: #3f7e79;
+      --pointer-color: #0d9488;
+      --tick-major: #0f766e;
+      --tick-minor: #5eead4;
+    }
+
+    /* =========================================================================
+       2. BASE & RESPONSIVE LAYOUT RULES
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px 14px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* =========================================================================
+       3. HEADER & PASTEL THEME DOTS
+       ========================================================================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      background-color: var(--accent-soft);
+      border: 1.5px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .sound-btn:active {
+      transform: scale(0.95);
+    }
+
+    .theme-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+    }
+
+    .theme-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .theme-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .theme-dot:hover {
+      transform: scale(1.12);
+    }
+
+    .theme-dot.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent);
+    }
+
+    /* =========================================================================
+       4. 9 MODE TABS (HORIZONTAL SCROLLABLE PILL BAR)
+       ========================================================================= */
+    .mode-nav {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+
+    .mode-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mode-tabs-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: max-content;
+      padding: 2px;
+    }
+
+    .mode-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.96);
+    }
+
+    .mode-tab.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    /* =========================================================================
+       5. WHEEL STAGE & SMOOTH NON-BLOCKING DIAL PHYSICS
+       ========================================================================= */
+    .wheel-card {
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mode-header {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-heading {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-desc {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .sub-options {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background-color: var(--bg-page);
+      border: 1.5px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .sub-opt-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sub-opt-btn.active {
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: min(76vw, 296px);
+      height: min(76vw, 296px);
+      margin: 6px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .floating-charm {
+      position: absolute;
+      font-size: 18px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 6;
+      animation: charmFloat 3.4s ease-in-out infinite;
+    }
+
+    .floating-charm.charm-left {
+      top: 10px;
+      left: -8px;
+    }
+
+    .floating-charm.charm-right {
+      bottom: 14px;
+      right: -8px;
+      animation-delay: 1.4s;
+    }
+
+    @keyframes charmFloat {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-5px) rotate(5deg); }
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.16));
+      transition: transform 0.12s ease;
+    }
+
+    .wheel-pointer.nudge {
+      transform: translateX(-50%) scale(1.16) rotate(-4deg);
+    }
+
+    /* Rotating Paper Disc: touch-action none ensures smooth mobile dragging without page jitter */
+    .wheel-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 28%, var(--bg-surface), var(--bg-surface-alt));
+      border: 3px dashed var(--border-soft);
+      box-shadow: var(--shadow-wheel);
+      position: relative;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      will-change: transform;
+    }
+
+    .wheel-disc:active {
+      cursor: grabbing;
+    }
+
+    .wheel-disc.snapping {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Cute Center Hub Button: nudges +1 step with a gentle bounce */
+    .wheel-hub {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90px;
+      height: 90px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 3px solid var(--border-soft);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09), inset 0 2px 5px rgba(255, 255, 255, 0.85);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 4px;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.16s ease;
+    }
+
+    .wheel-hub:hover {
+      border-color: var(--accent);
+    }
+
+    .wheel-hub:active {
+      transform: translate(-50%, -50%) scale(0.93);
+    }
+
+    .wheel-hub.bouncing {
+      animation: hubBounce 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes hubBounce {
+      0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      35% { transform: translate(-50%, -50%) scale(1.13) rotate(-6deg); }
+      70% { transform: translate(-50%, -50%) scale(0.96) rotate(4deg); }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    }
+
+    .hub-emoji {
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    .hub-readout {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-main);
+      text-align: center;
+      margin-top: 2px;
+      line-height: 1.15;
+    }
+
+    .hub-hint {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       6. STEP BUTTONS, DATE/TIME INPUT & RESET CONTROLS
+       ========================================================================= */
+    .controls-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-btn {
+      padding: 9px 12px;
+      border-radius: 16px;
+      background-color: var(--accent-soft);
+      border: 1.5px solid var(--border-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .step-btn:hover {
+      background-color: var(--bg-pill);
+    }
+
+    .step-btn:active {
+      transform: scale(0.95);
+    }
+
+    .anchor-input {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      outline: none;
+      max-width: 165px;
+      transition: border-color 0.2s ease, background-color 0.25s ease;
+    }
+
+    .anchor-input:focus {
+      border-color: var(--accent);
+    }
+
+    .helper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       7. MILESTONES GRID, COZY TIP & FOOTER
+       ========================================================================= */
+    .milestones-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .section-label {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .anchor-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 440px) {
+      .milestones-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .milestone-card {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      animation: cardFadeIn 0.22s ease-out;
+    }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0.65; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .milestone-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .milestone-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .milestone-note {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    .cozy-tip-box {
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cozy-tip-box p {
+      margin: 0;
+    }
+
+    .footer-area {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .kofi-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .kofi-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .footer-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer-meta strong {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body data-theme="cream">
+  <div class="app-shell">
+    <!-- Top Branding & Soft Tick Toggle -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">🎡</div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">Magic Wheels</h1>
+            <span class="brand-tag">HandleVault</span>
+          </div>
+          <p class="brand-sub">Cozy one-turn pacing wheels</p>
+        </div>
+      </div>
+
+      <button type="button" id="soundToggleBtn" class="sound-btn" aria-pressed="true" aria-label="Toggle paper tick sound">
+        <span id="soundIcon">🔊</span>
+        <span id="soundText">Soft Tick</span>
+      </button>
+    </header>
+
+    <!-- 7 Signature Pastel Paper Themes -->
+    <section class="surface-card theme-strip" aria-label="Pastel paper themes">
+      <span class="theme-label">Paper Tint</span>
+      <div id="themeDots" class="theme-dots"></div>
+    </section>
+
+    <!-- 9 Interactive Wheel Mode Tabs -->
+    <nav class="mode-nav" aria-label="Wheel modes">
+      <div id="modeTabs" class="mode-tabs-list"></div>
+    </nav>
+
+    <!-- Main Wheel Stage & Controls -->
+    <main class="surface-card wheel-card">
+      <div class="mode-header">
+        <div>
+          <h2 id="modeTitle" class="mode-heading">
+            <span id="modeTitleIcon">📚</span>
+            <span id="modeTitleText">Exam &amp; Review</span>
+          </h2>
+          <p id="modeDesc" class="mode-desc">Turn the dial to your target exam date</p>
+        </div>
+        <div id="subOptionsBox" class="sub-options" style="display: none;"></div>
+      </div>
+
+      <div class="wheel-wrapper">
+        <span id="charmLeft" class="floating-charm charm-left" aria-hidden="true">✨</span>
+        <span id="charmRight" class="floating-charm charm-right" aria-hidden="true">🌟</span>
+
+        <!-- Top Directional Pointer Needle -->
+        <div id="wheelPointer" class="wheel-pointer" aria-hidden="true">
+          <svg width="28" height="30" viewBox="0 0 28 30" fill="none">
+            <path d="M14 28L3.5 9C2.2 6.5 4.2 3 7.3 3H20.7C23.8 3 25.8 6.5 24.5 9L14 28Z" fill="var(--pointer-color)" stroke="#ffffff" stroke-width="2.4" />
+            <circle cx="14" cy="9.5" r="2.8" fill="#ffffff" fill-opacity="0.88" />
+          </svg>
+        </div>
+
+        <!-- Rotating Pastel Paper Dial -->
+        <div id="wheelDisc" class="wheel-disc snapping" role="slider" tabindex="0" aria-label="Spin pacing dial">
+          <svg id="wheelSvg" class="wheel-svg" viewBox="0 0 300 300">
+            <circle cx="150" cy="150" r="120" fill="none" stroke="var(--border-soft)" stroke-width="1.2" stroke-dasharray="4 4" />
+            <circle cx="150" cy="150" r="76" fill="none" stroke="var(--border-soft)" stroke-width="1" opacity="0.7" />
+            <g id="wheelMarks"></g>
+          </svg>
+        </div>
+
+        <!-- Cute Central Hub Button (+1 Step Nudge) -->
+        <button type="button" id="wheelHubBtn" class="wheel-hub" title="Tap center hub to nudge +1 step" aria-label="Nudge dial forward by one step">
+          <span id="hubEmoji" class="hub-emoji">📚</span>
+          <span id="hubReadout" class="hub-readout">Dec 28</span>
+          <span class="hub-hint">Tap +1</span>
+        </button>
+      </div>
+
+      <!-- Step Buttons, Native Date/Time Input & Reset -->
+      <div class="controls-box">
+        <div class="step-row">
+          <button type="button" id="prevStepBtn" class="step-btn">◀ <span id="prevStepLabel">-1 Day</span></button>
+          <input type="date" id="dateInput" class="anchor-input" aria-label="Anchor date" />
+          <input type="time" id="timeInput" class="anchor-input" style="display: none;" aria-label="Anchor time" />
+          <button type="button" id="nextStepBtn" class="step-btn"><span id="nextStepLabel">+1 Day</span> ▶</button>
+        </div>
+        <div class="helper-row">
+          <span>Drag dial smoothly or tap center hub</span>
+          <button type="button" id="resetAnchorBtn" class="reset-btn">Reset Anchor</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Calculated Milestones & Cozy Note -->
+    <section class="milestones-section" aria-label="Pacing milestones">
+      <div class="section-header-row">
+        <h3 class="section-label">Wheel Milestones</h3>
+        <span id="anchorBadge" class="anchor-pill">Anchor: Dec 28</span>
+      </div>
+
+      <div id="milestonesGrid" class="milestones-grid"></div>
+
+      <div class="surface-card cozy-tip-box">
+        <span id="tipEmoji" style="font-size: 16px; line-height: 1.2;" aria-hidden="true">🍵</span>
+        <p id="tipText">Take one calm step at a time. Gentle pacing builds lasting habits.</p>
+      </div>
+    </section>
+
+    <!-- Polite $1 Ko-fi Tip Jar & HandleVault MIT Footer -->
+    <footer class="footer-area">
+      <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer" class="surface-card kofi-link">
+        <span aria-hidden="true">☕</span>
+        <span>Cozy free tool · Enjoying the dial? Leave a <strong>$1 Ko-fi tip</strong></span>
+      </a>
+      <div class="footer-meta">
+        <strong>HandleVault · magic-wheels</strong> · MIT License · Local-first (`localStorage`)
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         DATE & TIME HELPER FUNCTIONS
+         ===================================================================== */
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function todayISO() {
+        const now = new Date();
+        return `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+      }
+
+      function nowTimeHHMM() {
+        const now = new Date();
+        return `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      }
+
+      function parseISODate(isoStr) {
+        const parts = (isoStr || '').split('-').map(Number);
+        if (parts.length === 3 && !parts.some(Number.isNaN)) {
+          return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+        }
+        const fallback = new Date();
+        return new Date(fallback.getFullYear(), fallback.getMonth(), fallback.getDate(), 12, 0, 0, 0);
+      }
+
+      function toISODate(dateObj) {
+        return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
+      }
+
+      function addDays(dateObj, days) {
+        const copy = new Date(dateObj.getTime());
+        copy.setDate(copy.getDate() + days);
+        return copy;
+      }
+
+      function addDaysISO(isoStr, days) {
+        return toISODate(addDays(parseISODate(isoStr), days));
+      }
+
+      function formatShortDate(dateObj) {
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return `${months[dateObj.getMonth()]} ${dateObj.getDate()}`;
+      }
+
+      function formatRange(startObj, endObj) {
+        return `${formatShortDate(startObj)} – ${formatShortDate(endObj)}`;
+      }
+
+      function timeToMinutes(hhmm) {
+        const parts = (hhmm || '08:00').split(':').map(Number);
+        const h = Number.isNaN(parts[0]) ? 8 : parts[0];
+        const m = Number.isNaN(parts[1]) ? 0 : parts[1];
+        return ((h * 60 + m) % 1440 + 1440) % 1440;
+      }
+
+      function minutesToHHMM(totalMins) {
+        const wrapped = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+        const h = Math.floor(wrapped / 60);
+        const m = wrapped % 60;
+        return `${pad2(h)}:${pad2(m)}`;
+      }
+
+      function minutesToTime12(totalMins) {
+        const wrapped = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+        const h24 = Math.floor(wrapped / 60);
+        const m = wrapped % 60;
+        const period = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return `${h12}:${pad2(m)} ${period}`;
+      }
+
+      /* =====================================================================
+         7 HANDLEVAULT PASTEL THEMES
+         ===================================================================== */
+      const THEMES = [
+        { id: 'cream', name: 'Warm Cream', fill: '#fdf8f0', stroke: '#c27828' },
+        { id: 'matcha', name: 'Matcha Green', fill: '#ecfdf5', stroke: '#047857' },
+        { id: 'rose', name: 'Rose Tint', fill: '#fff1f2', stroke: '#be123c' },
+        { id: 'sky', name: 'Sky Blue', fill: '#f0f9ff', stroke: '#0369a1' },
+        { id: 'lavender', name: 'Soft Lavender', fill: '#f5f3ff', stroke: '#6d28d9' },
+        { id: 'peach', name: 'Peach Milk', fill: '#fff5ee', stroke: '#c2410c' },
+        { id: 'mint', name: 'Cloud Mint', fill: '#f0fdfa', stroke: '#0f766e' }
+      ];
+
+      /* =====================================================================
+         9 INTERACTIVE ONE-TURN WHEEL MODES
+         ===================================================================== */
+      const DEGREES_PER_STEP = 15;
+
+      const MODES = [
+        {
+          id: 'exam',
+          tabLabel: 'Exam & Review',
+          emoji: '📚',
+          charms: ['✨', '📖'],
+          title: 'Exam & Review',
+          desc: 'Turn the dial to your Target Exam Date',
+          inputType: 'date',
+          stepLabel: '1 Day',
+          resetText: 'Reset (+21d)',
+          dialLabels: ['EXAM', 'REST', 'RECALL', 'MOCK', 'TOPICS', 'PLAN'],
+          subOptions: null,
+          getDefaultAnchor: () => addDaysISO(todayISO(), 21),
+          getTip: () => 'Steady recall beats last-minute cramming. Keep your Rest Day calm and light.',
+          computeMilestones: (anchor) => {
+            const d = parseISODate(anchor);
+            return [
+              { icon: '✂️', title: 'New Topics Cutoff', value: formatShortDate(addDays(d, -21)), note: '21 days before · Wrap up new chapters' },
+              { icon: '📝', title: 'Mock Exam Week', value: formatShortDate(addDays(d, -14)), note: '14 days before · Practice timed sets' },
+              { icon: '🧠', title: 'Pure Recall Phase', value: formatShortDate(addDays(d, -7)), note: '7 days before · Active recall & flashcards' },
+              { icon: '🍵', title: 'Rest Day', value: formatShortDate(addDays(d, -1)), note: '1 day before · Light review & early sleep' }
+            ];
+          }
+        },
+        {
+          id: 'baking',
+          tabLabel: 'Baking & Dough',
+          emoji: '🥖',
+          charms: ['🌾', '🫧'],
+          title: 'Baking & Dough',
+          desc: 'Turn the dial to your Dough Mix Time',
+          inputType: 'time',
+          stepLabel: '15m',
+          resetText: 'Set Now',
+          dialLabels: ['MIX', 'FOLD', 'BULK', 'SHAPE', 'PROOF', 'BAKE'],
+          subOptions: [
+            { id: 'cool', label: '❄️ Cool 24°C' },
+            { id: 'warm', label: '☀️ Warm 30°C' }
+          ],
+          defaultSub: 'warm',
+          getDefaultAnchor: () => '08:00',
+          getTip: (sub) => sub === 'cool'
+            ? 'Cool 24°C slows fermentation gently for rich flavor.'
+            : 'Warm 30°C speeds up rise—check dough puffiness early!',
+          computeMilestones: (anchor, sub) => {
+            const base = timeToMinutes(anchor);
+            const cool = sub === 'cool';
+            const foldM = cool ? 30 : 20;
+            const bulkM = cool ? 210 : 120;
+            const shapeM = cool ? 255 : 155;
+            const bakeM = cool ? 315 : 200;
+            return [
+              { icon: '🙌', title: 'Stretch & Fold', value: minutesToTime12(base + foldM), note: `+${foldM} mins · Build gentle gluten strength` },
+              { icon: '🫧', title: 'Bulk Rise', value: minutesToTime12(base + bulkM), note: `+${(bulkM / 60).toFixed(1).replace('.0', '')} hrs · Airy, jiggly dough rise` },
+              { icon: '🥐', title: 'Shaping & Proof', value: minutesToTime12(base + shapeM), note: `Shape & final rest before oven` },
+              { icon: '🔥', title: 'Bake Time', value: minutesToTime12(base + bakeM), note: `Preheat & bake until golden` }
+            ];
+          }
+        },
+        {
+          id: 'sleep',
+          tabLabel: 'Sleep & Energy',
+          emoji: '🌙',
+          charms: ['⭐', '💤'],
+          title: 'Sleep & Energy',
+          desc: 'Turn the dial to your Wake-Up Time',
+          inputType: 'time',
+          stepLabel: '15m',
+          resetText: 'Set 7:00 AM',
+          dialLabels: ['WAKE', 'FOCUS', 'NAP', 'CAFFEINE', 'WIND', 'SLEEP'],
+          subOptions: null,
+          getDefaultAnchor: () => '07:00',
+          getTip: () => 'Keep afternoon naps around 15–20 minutes so you wake up refreshed.',
+          computeMilestones: (anchor) => {
+            const wake = timeToMinutes(anchor);
+            return [
+              { icon: '⚡', title: 'Deep Focus Window', value: minutesToTime12(wake + 150), note: '+2.5 hrs · Peak mental clarity block' },
+              { icon: '🛋️', title: 'Power Nap Window', value: minutesToTime12(wake + 390), note: '+6.5 hrs · Short 15–20m recharge' },
+              { icon: '☕', title: 'Caffeine Cutoff', value: minutesToTime12(wake + 480), note: '+8 hrs · Switch to water or herbal tea' },
+              { icon: '🛌', title: 'Ideal Bedtime', value: minutesToTime12(wake + 960), note: '+16 hrs · Supports full rest cycles' }
+            ];
+          }
+        },
+        {
+          id: 'garden',
+          tabLabel: 'Home Garden',
+          emoji: '🌱',
+          charms: ['🌿', '💧'],
+          title: 'Home Garden',
+          desc: 'Turn the dial to your Planting Date',
+          inputType: 'date',
+          stepLabel: '1 Day',
+          resetText: 'Planted Today',
+          dialLabels: ['PLANT', 'SPROUT', 'FEED', 'MOVE', 'GROW', 'CROP'],
+          subOptions: [
+            { id: 'pechay', label: '🥬 Pechay' },
+            { id: 'tomato', label: '🍅 Tomato' },
+            { id: 'sili', label: '🌶️ Sili' }
+          ],
+          defaultSub: 'pechay',
+          getDefaultAnchor: () => todayISO(),
+          getTip: (sub) => {
+            if (sub === 'tomato') return 'Give tomatoes steady morning sun and water at the base.';
+            if (sub === 'sili') return 'Sili loves warmth and well-draining soil.';
+            return 'Pechay sprouts quickly—keep soil lightly moist like a damp sponge.';
+          },
+          computeMilestones: (anchor, sub) => {
+            const planted = parseISODate(anchor);
+            const map = {
+              pechay: [4, 12, 18, 30],
+              tomato: [7, 21, 30, 65],
+              sili: [10, 25, 35, 75]
+            };
+            const days = map[sub] || map.pechay;
+            return [
+              { icon: '🌱', title: 'Sprouting', value: formatShortDate(addDays(planted, days[0])), note: `Day ${days[0]} · First green shoots appear` },
+              { icon: '🧪', title: 'First Fertilizer', value: formatShortDate(addDays(planted, days[1])), note: `Day ${days[1]} · Gentle compost or plant feed` },
+              { icon: '🪴', title: 'Transplant Window', value: formatShortDate(addDays(planted, days[2])), note: `Day ${days[2]} · Thin or pot up with care` },
+              { icon: '🧺', title: 'Harvest Window', value: formatShortDate(addDays(planted, days[3])), note: `Day ${days[3]}+ · Ready for harvest` }
+            ];
+          }
+        },
+        {
+          id: 'payday',
+          tabLabel: 'Payday Pacing',
+          emoji: '💸',
+          charms: ['🪙', '🍀'],
+          title: 'Payday Pacing',
+          desc: 'Turn the dial to your Last Payday Date',
+          inputType: 'date',
+          stepLabel: '1 Day',
+          resetText: 'Payday Today',
+          dialLabels: ['PAYDAY', 'SAFE', 'PACE', 'ALERT', 'HOLD', 'NEXT'],
+          subOptions: [
+            { id: '15', label: '15-Day' },
+            { id: '30', label: '30-Day' }
+          ],
+          defaultSub: '15',
+          getDefaultAnchor: () => todayISO(),
+          getTip: () => 'Pacing your cycle visually helps you stretch essentials calmly until the next payday.',
+          computeMilestones: (anchor, sub) => {
+            const start = parseISODate(anchor);
+            if (sub === '30') {
+              return [
+                { icon: '🟢', title: 'Safe Zone', value: formatRange(start, addDays(start, 13)), note: 'Days 1–14 · Core bills & steady budget' },
+                { icon: '🟡', title: 'Slow-Down Zone', value: formatRange(addDays(start, 14), addDays(start, 24)), note: 'Days 15–25 · Mindful non-essentials' },
+                { icon: '🚨', title: 'Petsa de Peligro Alert', value: formatRange(addDays(start, 25), addDays(start, 29)), note: 'Days 26–30 · Essentials-only stretch' },
+                { icon: '🎉', title: 'Next Payday Reset', value: formatShortDate(addDays(start, 30)), note: 'Day 30 · New cycle begins' }
+              ];
+            }
+            return [
+              { icon: '🟢', title: 'Safe Zone', value: formatRange(start, addDays(start, 6)), note: 'Days 1–7 · Bills covered & normal pace' },
+              { icon: '🟡', title: 'Slow-Down Zone', value: formatRange(addDays(start, 7), addDays(start, 11)), note: 'Days 8–12 · Trim impulse spending' },
+              { icon: '🚨', title: 'Petsa de Peligro Alert', value: formatRange(addDays(start, 12), addDays(start, 14)), note: 'Days 13–15 · Keep spending extra light' },
+              { icon: '🎉', title: 'Next Payday Reset', value: formatShortDate(addDays(start, 15)), note: 'Day 15 · Fresh payday reset' }
+            ];
+          }
+        },
+        {
+          id: 'walk5k',
+          tabLabel: 'Walk & 5K',
+          emoji: '👟',
+          charms: ['🌤️', '🏅'],
+          title: 'Walk & 5K',
+          desc: 'Turn the dial to your Program Start Date',
+          inputType: 'date',
+          stepLabel: '1 Day',
+          resetText: 'Start Today',
+          dialLabels: ['START', 'WK 1-2', 'WK 3-4', 'WK 5-6', 'TAPER', '5K'],
+          subOptions: null,
+          getDefaultAnchor: () => todayISO(),
+          getTip: () => 'Keep an easy conversational pace so your body adapts without strain.',
+          computeMilestones: (anchor) => {
+            const start = parseISODate(anchor);
+            return [
+              { icon: '🚶', title: 'Gentle Walk Wk 1–2', value: formatRange(start, addDays(start, 13)), note: 'Easy 15–20m walks to build habit' },
+              { icon: '🏃', title: 'Walk-Jog Mix Wk 3–4', value: formatRange(addDays(start, 14), addDays(start, 27)), note: 'Short brisk & gentle jog intervals' },
+              { icon: '🌊', title: 'Steady Rhythm Wk 5–6', value: formatRange(addDays(start, 28), addDays(start, 38)), note: 'Smooth, comfortable continuous pace' },
+              { icon: '🌿', title: 'Taper & Rest', value: formatRange(addDays(start, 39), addDays(start, 42)), note: 'Light stretch & recovery before 5K' }
+            ];
+          }
+        },
+        {
+          id: 'hydration',
+          tabLabel: 'Meal & Hydration',
+          emoji: '💧',
+          charms: ['🍌', '🥤'],
+          title: 'Meal & Hydration',
+          desc: 'Turn the dial to your Workout / Activity Time',
+          inputType: 'time',
+          stepLabel: '15m',
+          resetText: 'Set Now',
+          dialLabels: ['FUEL', 'SIP', 'MOVE', 'COOL', 'MEAL', 'WIND'],
+          subOptions: null,
+          getDefaultAnchor: () => '17:00',
+          getTip: () => 'Small sips of water and a light snack help keep movement comfortable.',
+          computeMilestones: (anchor) => {
+            const act = timeToMinutes(anchor);
+            return [
+              { icon: '🍌', title: 'Pre-Workout Fuel', value: minutesToTime12(act - 60), note: '-60 mins · Light snack if hungry' },
+              { icon: '🥤', title: 'Hydration Checkpoints', value: minutesToTime12(act - 15), note: '-15 mins · Sip water before starting' },
+              { icon: '🧘', title: 'Cool-Down & Stretch', value: minutesToTime12(act + 45), note: '+45 mins · Gentle stretch & slow breath' },
+              { icon: '🌙', title: 'Evening Wind-Down', value: minutesToTime12(act + 120), note: '+2 hrs · Rehydrate & ease into night' }
+            ];
+          }
+        },
+        {
+          id: 'stretch',
+          tabLabel: 'Desk Stretch',
+          emoji: '🧘',
+          charms: ['💻', '🌿'],
+          title: 'Desk Stretch',
+          desc: 'Turn the dial to your Work / Study Start Time',
+          inputType: 'time',
+          stepLabel: '15m',
+          resetText: 'Set 9:00 AM',
+          dialLabels: ['START', 'EYES', 'NECK', 'WALK', 'POSTURE', 'WRAP'],
+          subOptions: null,
+          getDefaultAnchor: () => '09:00',
+          getTip: () => 'Even 60 seconds away from your screen eases shoulder and eye tension.',
+          computeMilestones: (anchor) => {
+            const start = timeToMinutes(anchor);
+            return [
+              { icon: '👀', title: 'Eye Rest 20-20-20', value: minutesToTime12(start + 20), note: '+20 mins · Look 20ft away for 20s' },
+              { icon: '🙆', title: 'Neck & Shoulder Release', value: minutesToTime12(start + 60), note: '+1 hr · Gentle rolls & chest open' },
+              { icon: '🚶', title: 'Stand & Walk Break', value: minutesToTime12(start + 180), note: '+3 hrs · Stand up & stretch legs' },
+              { icon: '🪷', title: 'Posture Reset', value: minutesToTime12(start + 360), note: '+6 hrs · Unclench jaw & align spine' }
+            ];
+          }
+        },
+        {
+          id: 'recovery',
+          tabLabel: 'Muscle Recovery',
+          emoji: '🛁',
+          charms: ['🫧', '💪'],
+          title: 'Muscle Recovery',
+          desc: 'Turn the dial to your Heavy Session Date',
+          inputType: 'date',
+          stepLabel: '1 Day',
+          resetText: 'Session Today',
+          dialLabels: ['TRAIN', 'SORE', 'WALK', 'FUEL', 'READY', 'REST'],
+          subOptions: null,
+          getDefaultAnchor: () => todayISO(),
+          getTip: () => 'Recovery is when your body adapts—listen to soreness and sleep well.',
+          computeMilestones: (anchor) => {
+            const session = parseISODate(anchor);
+            return [
+              { icon: '🧊', title: 'Peak Soreness Window', value: formatShortDate(addDays(session, 1)), note: '+1 day · Normal stiffness & light care' },
+              { icon: '🚶', title: 'Active Recovery Walk', value: formatShortDate(addDays(session, 2)), note: '+2 days · Easy stroll & gentle mobility' },
+              { icon: '🥗', title: 'Protein & Hydration Focus', value: formatShortDate(addDays(session, 2)), note: 'Nourishing meals & steady water' },
+              { icon: '✨', title: 'Ready for Next Session', value: formatShortDate(addDays(session, 3)), note: '+3 days · Fresh legs & energy check' }
+            ];
+          }
+        }
+      ];
+
+      /* =====================================================================
+         LOCALSTORAGE PERSISTENCE
+         ===================================================================== */
+      const STORAGE_KEY = 'handlevault_magic_wheels_v1';
+
+      function buildDefaultState() {
+        const modeMap = {};
+        for (const mode of MODES) {
+          modeMap[mode.id] = {
+            anchor: mode.getDefaultAnchor(),
+            stepIndex: 0,
+            rotation: 0,
+            subOption: mode.defaultSub || null
+          };
+        }
+        return {
+          activeMode: 'exam',
+          theme: 'cream',
+          soundEnabled: true,
+          modes: modeMap
+        };
+      }
+
+      function loadState() {
+        const defaults = buildDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+          const state = {
+            activeMode: MODES.some((m) => m.id === parsed.activeMode) ? parsed.activeMode : defaults.activeMode,
+            theme: THEMES.some((t) => t.id === parsed.theme) ? parsed.theme : defaults.theme,
+            soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
+            modes: {}
+          };
+          for (const mode of MODES) {
+            const savedMode = parsed.modes && parsed.modes[mode.id] ? parsed.modes[mode.id] : {};
+            const anchor = typeof savedMode.anchor === 'string' && savedMode.anchor.length > 0
+              ? savedMode.anchor
+              : mode.getDefaultAnchor();
+            const stepIndex = typeof savedMode.stepIndex === 'number' && Number.isFinite(savedMode.stepIndex)
+              ? savedMode.stepIndex
+              : 0;
+            const rotation = typeof savedMode.rotation === 'number' && Number.isFinite(savedMode.rotation)
+              ? savedMode.rotation
+              : stepIndex * DEGREES_PER_STEP;
+            const validSubs = mode.subOptions ? mode.subOptions.map((s) => s.id) : [];
+            const subOption = mode.subOptions
+              ? (validSubs.includes(savedMode.subOption) ? savedMode.subOption : mode.defaultSub)
+              : null;
+
+            state.modes[mode.id] = { anchor, stepIndex, rotation, subOption };
+          }
+          return state;
+        } catch (_err) {
+          return defaults;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (_err) {
+          // Ignore storage quota or private-mode write errors
+        }
+      }
+
+      let appState = loadState();
+
+      /* =====================================================================
+         GENTLE WEB AUDIO API SOFT PAPER-TICK SOUND
+         ===================================================================== */
+      let audioCtx = null;
+
+      function playPaperTick(accented) {
+        if (!appState.soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          const startFreq = accented ? 620 : 480;
+          const endFreq = accented ? 240 : 190;
+          osc.frequency.setValueAtTime(startFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.032);
+
+          const peak = accented ? 0.055 : 0.035;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.04);
+        } catch (_err) {
+          // Audio playback is optional and never blocks interaction
+        }
+      }
+
+      /* =====================================================================
+         DOM REFERENCES
+         ===================================================================== */
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundText = document.getElementById('soundText');
+      const themeDotsEl = document.getElementById('themeDots');
+      const modeTabsEl = document.getElementById('modeTabs');
+      const modeTitleIcon = document.getElementById('modeTitleIcon');
+      const modeTitleText = document.getElementById('modeTitleText');
+      const modeDesc = document.getElementById('modeDesc');
+      const subOptionsBox = document.getElementById('subOptionsBox');
+      const charmLeft = document.getElementById('charmLeft');
+      const charmRight = document.getElementById('charmRight');
+      const wheelPointer = document.getElementById('wheelPointer');
+      const wheelDisc = document.getElementById('wheelDisc');
+      const wheelMarks = document.getElementById('wheelMarks');
+      const wheelHubBtn = document.getElementById('wheelHubBtn');
+      const hubEmoji = document.getElementById('hubEmoji');
+      const hubReadout = document.getElementById('hubReadout');
+      const prevStepBtn = document.getElementById('prevStepBtn');
+      const prevStepLabel = document.getElementById('prevStepLabel');
+      const nextStepBtn = document.getElementById('nextStepBtn');
+      const nextStepLabel = document.getElementById('nextStepLabel');
+      const dateInput = document.getElementById('dateInput');
+      const timeInput = document.getElementById('timeInput');
+      const resetAnchorBtn = document.getElementById('resetAnchorBtn');
+      const anchorBadge = document.getElementById('anchorBadge');
+      const milestonesGrid = document.getElementById('milestonesGrid');
+      const tipEmoji = document.getElementById('tipEmoji');
+      const tipText = document.getElementById('tipText');
+
+      function getCurrentModeConfig() {
+        return MODES.find((m) => m.id === appState.activeMode) || MODES[0];
+      }
+
+      function getCurrentModeState() {
+        const mode = getCurrentModeConfig();
+        return appState.modes[mode.id];
+      }
+
+      /* =====================================================================
+         RENDERING FUNCTIONS
+         ===================================================================== */
+      function applyTheme(themeId) {
+        const valid = THEMES.some((t) => t.id === themeId) ? themeId : 'cream';
+        appState.theme = valid;
+        document.body.setAttribute('data-theme', valid);
+        saveState();
+        renderThemeDots();
+      }
+
+      function renderThemeDots() {
+        themeDotsEl.innerHTML = '';
+        for (const theme of THEMES) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'theme-dot' + (appState.theme === theme.id ? ' active' : '');
+          btn.title = theme.name;
+          btn.setAttribute('aria-label', `${theme.name} theme`);
+          btn.style.backgroundColor = theme.fill;
+          btn.style.border = `2px solid ${theme.stroke}`;
+          btn.addEventListener('click', () => {
+            applyTheme(theme.id);
+            playPaperTick(true);
+          });
+          themeDotsEl.appendChild(btn);
+        }
+      }
+
+      function renderSoundButton() {
+        soundToggleBtn.setAttribute('aria-pressed', String(appState.soundEnabled));
+        soundIcon.textContent = appState.soundEnabled ? '🔊' : '🔇';
+        soundText.textContent = appState.soundEnabled ? 'Soft Tick' : 'Muted';
+      }
+
+      function renderModeTabs() {
+        modeTabsEl.innerHTML = '';
+        for (const mode of MODES) {
+          const isActive = appState.activeMode === mode.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mode-tab' + (isActive ? ' active' : '');
+          btn.innerHTML = `<span aria-hidden="true">${mode.emoji}</span><span>${mode.tabLabel}</span>`;
+          btn.addEventListener('click', () => {
+            if (appState.activeMode !== mode.id) {
+              appState.activeMode = mode.id;
+              saveState();
+              playPaperTick(true);
+              renderAll();
+            }
+          });
+          modeTabsEl.appendChild(btn);
+        }
+      }
+
+      function renderWheelFace(mode) {
+        const totalTicks = 24; // 24 ticks * 15 deg = 360 deg
+        let svgMarkup = '';
+
+        for (let i = 0; i < totalTicks; i++) {
+          const angleDeg = i * DEGREES_PER_STEP;
+          const isMajor = i % 4 === 0;
+          const rad = ((angleDeg - 90) * Math.PI) / 180;
+          const rOuter = 143;
+          const rInner = isMajor ? 127 : 134;
+
+          const x1 = (150 + rInner * Math.cos(rad)).toFixed(2);
+          const y1 = (150 + rInner * Math.sin(rad)).toFixed(2);
+          const x2 = (150 + rOuter * Math.cos(rad)).toFixed(2);
+          const y2 = (150 + rOuter * Math.sin(rad)).toFixed(2);
+
+          svgMarkup += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isMajor ? 'var(--tick-major)' : 'var(--tick-minor)'}" stroke-width="${isMajor ? '2.5' : '1.4'}" stroke-linecap="round" />`;
+
+          if (isMajor) {
+            const label = mode.dialLabels[i / 4] || '';
+            const rLabel = 98;
+            const lx = (150 + rLabel * Math.cos(rad)).toFixed(2);
+            const ly = (150 + rLabel * Math.sin(rad)).toFixed(2);
+            svgMarkup += `<text x="${lx}" y="${ly}" fill="var(--text-main)" font-size="9.5" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(${angleDeg}, ${lx}, ${ly})" opacity="0.85">${label}</text>`;
+          }
+        }
+
+        wheelMarks.innerHTML = svgMarkup;
+      }
+
+      function pulsePointer() {
+        wheelPointer.classList.remove('nudge');
+        void wheelPointer.offsetWidth;
+        wheelPointer.classList.add('nudge');
+        setTimeout(() => wheelPointer.classList.remove('nudge'), 140);
+      }
+
+      function bounceHub() {
+        wheelHubBtn.classList.remove('bouncing');
+        void wheelHubBtn.offsetWidth;
+        wheelHubBtn.classList.add('bouncing');
+        setTimeout(() => wheelHubBtn.classList.remove('bouncing'), 370);
+      }
+
+      function formatAnchorForDisplay(mode, anchor) {
+        if (mode.inputType === 'time') {
+          return minutesToTime12(timeToMinutes(anchor));
+        }
+        return formatShortDate(parseISODate(anchor));
+      }
+
+      function renderActiveWheelAndMilestones() {
+        const mode = getCurrentModeConfig();
+        const mState = getCurrentModeState();
+
+        modeTitleIcon.textContent = mode.emoji;
+        modeTitleText.textContent = mode.title;
+        modeDesc.textContent = mode.desc;
+        charmLeft.textContent = mode.charms[0];
+        charmRight.textContent = mode.charms[1];
+
+        if (mode.subOptions && mode.subOptions.length > 0) {
+          subOptionsBox.style.display = 'inline-flex';
+          subOptionsBox.innerHTML = '';
+          for (const opt of mode.subOptions) {
+            const optBtn = document.createElement('button');
+            optBtn.type = 'button';
+            optBtn.className = 'sub-opt-btn' + (mState.subOption === opt.id ? ' active' : '');
+            optBtn.textContent = opt.label;
+            optBtn.addEventListener('click', () => {
+              mState.subOption = opt.id;
+              saveState();
+              playPaperTick(true);
+              renderActiveWheelAndMilestones();
+            });
+            subOptionsBox.appendChild(optBtn);
+          }
+        } else {
+          subOptionsBox.style.display = 'none';
+          subOptionsBox.innerHTML = '';
+        }
+
+        renderWheelFace(mode);
+        wheelDisc.style.transform = `rotate(${mState.rotation}deg)`;
+
+        hubEmoji.textContent = mode.emoji;
+        const displayAnchor = formatAnchorForDisplay(mode, mState.anchor);
+        hubReadout.textContent = displayAnchor;
+        anchorBadge.textContent = `Anchor: ${displayAnchor}`;
+
+        prevStepLabel.textContent = `-${mode.stepLabel}`;
+        nextStepLabel.textContent = `+${mode.stepLabel}`;
+        resetAnchorBtn.textContent = mode.resetText;
+
+        if (mode.inputType === 'time') {
+          dateInput.style.display = 'none';
+          timeInput.style.display = 'inline-block';
+          timeInput.value = mState.anchor;
+        } else {
+          timeInput.style.display = 'none';
+          dateInput.style.display = 'inline-block';
+          dateInput.value = mState.anchor;
+        }
+
+        const milestones = mode.computeMilestones(mState.anchor, mState.subOption);
+        milestonesGrid.innerHTML = '';
+        for (const item of milestones) {
+          const card = document.createElement('div');
+          card.className = 'surface-card milestone-card';
+          card.innerHTML = `
+            <div class="milestone-top">
+              <span aria-hidden="true">${item.icon}</span>
+              <span>${item.title}</span>
+            </div>
+            <div class="milestone-value">${item.value}</div>
+            <p class="milestone-note">${item.note}</p>
+          `;
+          milestonesGrid.appendChild(card);
+        }
+
+        tipEmoji.textContent = mode.emoji;
+        tipText.textContent = mode.getTip(mState.subOption);
+      }
+
+      function renderAll() {
+        applyTheme(appState.theme);
+        renderSoundButton();
+        renderModeTabs();
+        renderActiveWheelAndMilestones();
+      }
+
+      /* =====================================================================
+         STEPPING & SMOOTH POINTER/TOUCH DRAG ROTATION
+         ===================================================================== */
+      function applyStepDelta(deltaSteps, accented) {
+        if (!deltaSteps) return;
+        const mode = getCurrentModeConfig();
+        const mState = getCurrentModeState();
+
+        mState.stepIndex += deltaSteps;
+        if (mode.inputType === 'time') {
+          mState.anchor = minutesToHHMM(timeToMinutes(mState.anchor) + deltaSteps * 15);
+        } else {
+          mState.anchor = addDaysISO(mState.anchor, deltaSteps);
+        }
+
+        saveState();
+        playPaperTick(Boolean(accented));
+        pulsePointer();
+        renderActiveWheelAndMilestones();
+      }
+
+      let dragState = {
+        active: false,
+        pointerId: null,
+        lastAngle: 0,
+        remainderDeg: 0
+      };
+
+      function getPointerAngleDeg(clientX, clientY) {
+        const rect = wheelDisc.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
+      }
+
+      function startWheelDrag(e) {
+        if (dragState.active) return;
+        dragState.active = true;
+        dragState.pointerId = e.pointerId;
+        dragState.lastAngle = getPointerAngleDeg(e.clientX, e.clientY);
+        dragState.remainderDeg = 0;
+
+        wheelDisc.classList.remove('snapping');
+        try {
+          wheelDisc.setPointerCapture(e.pointerId);
+        } catch (_err) {
+          // Safe fallback if pointer capture is unavailable
+        }
+      }
+
+      function moveWheelDrag(e) {
+        if (!dragState.active || e.pointerId !== dragState.pointerId) return;
+
+        const currentAngle = getPointerAngleDeg(e.clientX, e.clientY);
+        let deltaDeg = currentAngle - dragState.lastAngle;
+
+        // Wrap angle delta smoothly across +/- 180 degrees
+        if (deltaDeg > 180) deltaDeg -= 360;
+        if (deltaDeg < -180) deltaDeg += 360;
+
+        dragState.lastAngle = currentAngle;
+
+        const mState = getCurrentModeState();
+        mState.rotation += deltaDeg;
+        wheelDisc.style.transform = `rotate(${mState.rotation}deg)`;
+
+        dragState.remainderDeg += deltaDeg;
+        if (Math.abs(dragState.remainderDeg) >= DEGREES_PER_STEP) {
+          const steps = Math.trunc(dragState.remainderDeg / DEGREES_PER_STEP);
+          dragState.remainderDeg -= steps * DEGREES_PER_STEP;
+          applyStepDelta(steps, false);
+        }
+      }
+
+      function finishWheelDrag(e) {
+        if (!dragState.active) return;
+        if (e && e.pointerId !== undefined && e.pointerId !== dragState.pointerId) return;
+
+        const releasedId = dragState.pointerId;
+        dragState.active = false;
+        dragState.pointerId = null;
+        dragState.remainderDeg = 0;
+
+        try {
+          if (releasedId !== undefined && releasedId !== null) {
+            wheelDisc.releasePointerCapture(releasedId);
+          }
+        } catch (_err) {
+          // Ignore release errors
+        }
+
+        const mState = getCurrentModeState();
+        mState.rotation = mState.stepIndex * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        wheelDisc.style.transform = `rotate(${mState.rotation}deg)`;
+        saveState();
+      }
+
+      wheelDisc.addEventListener('pointerdown', startWheelDrag);
+      wheelDisc.addEventListener('pointermove', moveWheelDrag);
+      wheelDisc.addEventListener('pointerup', finishWheelDrag);
+      wheelDisc.addEventListener('pointercancel', finishWheelDrag);
+      window.addEventListener('pointerup', finishWheelDrag);
+
+      wheelDisc.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const mState = getCurrentModeState();
+          mState.rotation = (mState.stepIndex + 1) * DEGREES_PER_STEP;
+          wheelDisc.classList.add('snapping');
+          applyStepDelta(1, false);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const mState = getCurrentModeState();
+          mState.rotation = (mState.stepIndex - 1) * DEGREES_PER_STEP;
+          wheelDisc.classList.add('snapping');
+          applyStepDelta(-1, false);
+        }
+      });
+
+      /* =====================================================================
+         BUTTON & INPUT EVENT BINDINGS
+         ===================================================================== */
+      soundToggleBtn.addEventListener('click', () => {
+        appState.soundEnabled = !appState.soundEnabled;
+        saveState();
+        renderSoundButton();
+        if (appState.soundEnabled) {
+          playPaperTick(true);
+        }
+      });
+
+      wheelHubBtn.addEventListener('click', () => {
+        const mState = getCurrentModeState();
+        mState.rotation = (mState.stepIndex + 1) * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        bounceHub();
+        applyStepDelta(1, true);
+      });
+
+      prevStepBtn.addEventListener('click', () => {
+        const mState = getCurrentModeState();
+        mState.rotation = (mState.stepIndex - 1) * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        applyStepDelta(-1, false);
+      });
+
+      nextStepBtn.addEventListener('click', () => {
+        const mState = getCurrentModeState();
+        mState.rotation = (mState.stepIndex + 1) * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        applyStepDelta(1, false);
+      });
+
+      dateInput.addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const mode = getCurrentModeConfig();
+        const mState = getCurrentModeState();
+        const prevDate = parseISODate(mState.anchor);
+        const nextDate = parseISODate(e.target.value);
+        const diffDays = Math.round((nextDate - prevDate) / 86400000);
+
+        mState.anchor = e.target.value;
+        mState.stepIndex += diffDays;
+        mState.rotation = mState.stepIndex * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        saveState();
+        playPaperTick(true);
+        pulsePointer();
+        renderActiveWheelAndMilestones();
+      });
+
+      timeInput.addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const mode = getCurrentModeConfig();
+        const mState = getCurrentModeState();
+        const prevMins = timeToMinutes(mState.anchor);
+        const nextMins = timeToMinutes(e.target.value);
+        const diffSteps = Math.round((nextMins - prevMins) / 15);
+
+        mState.anchor = e.target.value;
+        mState.stepIndex += diffSteps;
+        mState.rotation = mState.stepIndex * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        saveState();
+        playPaperTick(true);
+        pulsePointer();
+        renderActiveWheelAndMilestones();
+      });
+
+      resetAnchorBtn.addEventListener('click', () => {
+        const mode = getCurrentModeConfig();
+        const mState = getCurrentModeState();
+        const freshAnchor = (mode.id === 'baking' || mode.id === 'hydration')
+          ? nowTimeHHMM()
+          : mode.getDefaultAnchor();
+
+        mState.anchor = freshAnchor;
+        mState.stepIndex = 0;
+        mState.rotation = 0;
+        wheelDisc.classList.add('snapping');
+        saveState();
+        playPaperTick(true);
+        pulsePointer();
+        bounceHub();
+        renderActiveWheelAndMilestones();
+      });
+
+      // Initialize app
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
