@@ -1,3 +1,5 @@
+![Magic Wheels Banner](./assets/magic-wheels-banner.svg)
+
 # Magic Wheels
 
 Five cozy one-turn wheels for exam review, baking dough, sleep rhythm, home gardening, and payday pacing — mobile-first, zero backend, pastel UI. Part of the **HandleVault** ecosystem.
@@ -14,3 +16,8 @@ Five cozy one-turn wheels for exam review, baking dough, sleep rhythm, home gard
 
 ## Support
 Cozy tools stay free. If `magic-wheels` saves you time or brings calm to your day, you can leave a small tip starting at **$1** on Ko-fi: [ko-fi.com/handlevaultofficial](https://ko-fi.com/handlevaultofficial).
+
+## Banner SVG (`magic-wheels-banner.svg`)
+```svg
+
+```
