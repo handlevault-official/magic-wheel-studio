@@ -2,13 +2,13 @@
 
 # Magic Wheels
 
-Nine cozy one-turn wheels for exam review, baking dough, sleep rhythm, home gardening, payday pacing, walk & 5K, meal & hydration, desk stretch, and muscle recovery — mobile-first, zero backend, pastel UI. Part of the **HandleVault** ecosystem.
+Ten cozy one-turn wheels for exam review, baking dough, sleep rhythm, home gardening, health & ginhawa, payday pacing, walk & 5K, meal & hydration, desk stretch, and muscle recovery — mobile-first, zero backend, pastel UI. Part of the **HandleVault** ecosystem.
 
 ## Live Demo
 👉 **[Open Live View](https://handlevault-official.github.io/magic-wheel-studio/)**
 
 ## Features
-- **9 One-Turn Pacing Wheels**: Exam & Review, Baking & Dough, Sleep & Energy, Home Garden, Payday Pacing, Walk & 5K, Meal & Hydration, Desk Stretch, and Muscle Recovery.
+- **10 one-Turn Pacing Wheels**: Exam & Review, Baking & Dough, Sleep & Energy, Home Garden, Health & Ginhawa, Payday Pacing, Walk & 5K, Meal & Hydration, Desk Stretch, and Muscle Recovery.
 - **Tactile & Calm Controls**: Drag or rotate the dial directly, tap the center hub for a `+1` step nudge, use `-1` / `+1` buttons, or pick a date/time directly.
 - **7 Pastel Themes**: Warm Cream, Matcha Green, Rose Tint, Sky Blue, Soft Lavender, Peach Milk, and Cloud Mint.
 - **100% Client-Side**: Single `index.html` file with `localStorage` persistence and optional soft Web Audio paper-tick sound.
